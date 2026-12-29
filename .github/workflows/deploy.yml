@@ -19,7 +19,7 @@ concurrency:
 jobs:
   python-data:
     timeout-minutes: 30
-    runs-on: ubuntu-latest
+    runs-on: ${{ matrix.python-version == '3.9' && 'ubuntu-24.04' || 'ubuntu-latest' }}
     strategy:
       matrix:
         python-version: ['3.9', '3.11']
@@ -27,7 +27,7 @@ jobs:
       - uses: actions/checkout@v6
         with:
           repository: TheHiddenObserver/statgpu
-          ref: 9805f58a7c426540b9c667d2ee13e95548d6f857
+          ref: fb9c50ee214038eda64d205f3aafc8a46b23e612
           persist-credentials: false
       - uses: actions/setup-python@v5
         with:
@@ -38,14 +38,20 @@ jobs:
         run: |
           python dev/validation/check_docs_contracts.py
           python dev/validation/fix_docs_links.py --check
-          pytest dev/tests/test_website_source_routes.py dev/tests/test_pr168_audience_boundaries.py -v
-      - name: Validate executable Lasso inference companion
+          python -m pytest \
+            dev/tests/test_website_source_routes.py \
+            dev/tests/test_website_acknowledgements.py \
+            dev/tests/test_pr168_audience_boundaries.py -v
+      - name: Validate executable documentation companions
         run: |
           python -m pip install -e .
-          pytest dev/tests/test_lasso_inference_companion_docs.py -v
+          python -m pytest \
+            dev/tests/test_gpu_starter_guide.py \
+            dev/tests/test_lasso_inference_companion_docs.py \
+            dev/tests/test_quantile_solver_public_doc_contract.py -v
       - name: Run generator and parser tests
         run: |
-          pytest \
+          python -m pytest \
             dev/tests/test_benchmark_frontend_data.py \
             dev/tests/test_benchmark_catalog.py \
             dev/tests/test_benchmark_inventory_v2.py \
@@ -54,9 +60,11 @@ jobs:
             dev/tests/test_frontend_contracts.py \
             dev/tests/test_frontend_cv_determinism.py \
             dev/tests/test_frontend_domain_coverage.py \
+            dev/tests/test_frontend_operation_schema.py \
             dev/tests/test_panel_stage_b_frontend_source.py \
             dev/tests/test_panel_stage_b_applicable_hausman_parser.py \
-            dev/tests/test_panel_stage_c_frontend_source.py -v
+            dev/tests/test_panel_stage_c_frontend_source.py \
+            dev/tests/test_qualification_preview_frontend.py -v
       - name: Validate canonical generator inputs
         run: python dev/benchmarks/generate_benchmark_data.py --check --strict-sources
 
@@ -74,7 +82,7 @@ jobs:
       - uses: actions/checkout@v6
         with:
           repository: TheHiddenObserver/statgpu
-          ref: 9805f58a7c426540b9c667d2ee13e95548d6f857
+          ref: fb9c50ee214038eda64d205f3aafc8a46b23e612
           persist-credentials: false
           # VitePress lastUpdated derives page timestamps from git history.
           fetch-depth: 0

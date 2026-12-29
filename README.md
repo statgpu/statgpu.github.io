@@ -15,16 +15,14 @@ built by GitHub Actions and are not committed here.
 ## Publication source
 
 The current website is pinned to source commit
-[`9805f58a7c426540b9c667d2ee13e95548d6f857`](https://github.com/TheHiddenObserver/statgpu/commit/9805f58a7c426540b9c667d2ee13e95548d6f857)
-on [`sync/website-master-20261023`](https://github.com/TheHiddenObserver/statgpu/tree/sync/website-master-20261023).
-This integrates accepted master
-[`0d0474ec30e2e0ce7852bfa46d8ea5002cb3b1bd`](https://github.com/TheHiddenObserver/statgpu/commit/0d0474ec30e2e0ce7852bfa46d8ea5002cb3b1bd)
-with the previously deployed website source
-[`227aca4358c35a73380c7cab965fbff9b334f150`](https://github.com/TheHiddenObserver/statgpu/commit/227aca4358c35a73380c7cab965fbff9b334f150).
-The website tooling, homepage and benchmark evidence are preserved. The new
-native-KDE guides explicitly describe unreleased source, not PyPI 0.3.0.
-This publication does not merge or modify PR #132, create a package release,
-or claim new benchmark or physical-GPU acceptance results.
+[`fb9c50ee214038eda64d205f3aafc8a46b23e612`](https://github.com/TheHiddenObserver/statgpu/commit/fb9c50ee214038eda64d205f3aafc8a46b23e612)
+on [`master`](https://github.com/TheHiddenObserver/statgpu/tree/master)
+(following the merged documentation and website/dashboard integration PRs #269 and #270).
+The bilingual VitePress documentation portal, benchmark dashboard v1.1/v1.2
+provider and provenance views, and canonical benchmark evidence are preserved.
+The native-KDE guides explicitly describe unreleased source, not PyPI 0.3.0.
+This publication does not create a package release or claim new benchmark or
+physical-GPU acceptance results.
 
 The deployment builds with `STATGPU_SITE_BASE=/` and
 `STATGPU_SITE_URL=https://statgpu.github.io/`. Source and contribution links
@@ -54,9 +52,9 @@ secret, or global workflow-permission change is needed.
 
 本站发布在 <https://statgpu.github.io/>，文档、前端代码和基准数据仍在
 [`TheHiddenObserver/statgpu`](https://github.com/TheHiddenObserver/statgpu)
-维护。当前发布固定使用上方的完整提交 SHA，将已合并的 master 文档与原有网站
-工具和首页整合；不会合并或改动 PR #132，也不发布新的软件版本。原生 KDE
-指南明确标注未发布源码范围，不表示 PyPI 0.3.0 已包含相关功能。
+维护。当前发布直接固定使用上方 `master` 分支的完整提交 SHA（已通过 PR #269
+与 PR #270 合入双语文档站点与基准看板 v1.2 集成），不发布新的软件版本。
+原生 KDE 指南明确标注未发布源码范围，不表示 PyPI 0.3.0 已包含相关功能。
 
 源项目的推送或合并不会自动更新网站。发布新版本时，应将部署工作流中的
 两个源代码提交 SHA 同步更新为已检查的版本，并更新此页的版本记录。
