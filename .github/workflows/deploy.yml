@@ -27,7 +27,7 @@ jobs:
       - uses: actions/checkout@v6
         with:
           repository: TheHiddenObserver/statgpu
-          ref: fb9c50ee214038eda64d205f3aafc8a46b23e612
+          ref: f8f5d2a9a0f7d08c1f0e0493f65ab7ca2ca60ab7
           persist-credentials: false
       - uses: actions/setup-python@v5
         with:
@@ -82,7 +82,7 @@ jobs:
       - uses: actions/checkout@v6
         with:
           repository: TheHiddenObserver/statgpu
-          ref: fb9c50ee214038eda64d205f3aafc8a46b23e612
+          ref: f8f5d2a9a0f7d08c1f0e0493f65ab7ca2ca60ab7
           persist-credentials: false
           # VitePress lastUpdated derives page timestamps from git history.
           fetch-depth: 0

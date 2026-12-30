@@ -15,7 +15,7 @@ built by GitHub Actions and are not committed here.
 ## Publication source
 
 The current website is pinned to source commit
-[`fb9c50ee214038eda64d205f3aafc8a46b23e612`](https://github.com/TheHiddenObserver/statgpu/commit/fb9c50ee214038eda64d205f3aafc8a46b23e612)
+[`f8f5d2a9a0f7d08c1f0e0493f65ab7ca2ca60ab7`](https://github.com/TheHiddenObserver/statgpu/commit/f8f5d2a9a0f7d08c1f0e0493f65ab7ca2ca60ab7)
 on [`master`](https://github.com/TheHiddenObserver/statgpu/tree/master)
 (following the merged documentation and website/dashboard integration PRs #269 and #270).
 The bilingual VitePress documentation portal, benchmark dashboard v1.1/v1.2
